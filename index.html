@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Allmänbildningsquiz</title>
+<meta name="description" content="Dagens allmänbildningsquiz – tio frågor per omgång.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f4e8c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <h1>Allmänbildningsquiz</h1>
+    <p id="subtitle" class="sub">Laddar frågor …</p>
+  </div>
+</header>
+<main id="app" class="wrap" aria-live="polite">
+  <p class="muted center">Laddar …</p>
+</main>
+<noscript><p class="wrap">Quizet kräver JavaScript.</p></noscript>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
