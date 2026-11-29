@@ -10,6 +10,41 @@
   var subtitle = document.getElementById("subtitle");
   var storageOk = true;
 
+  var VERSION = "2";
+  function today() {
+    try { return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" }); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function allJudged() {
+    return state.current.length > 0 && state.current.every(function (c) { return c.mark === "ratt" || c.mark === "fel"; });
+  }
+  function setBank(data) {
+    bank = L.dedupe(data);
+    byId = {};
+    bank.forEach(function (x) { byId[x.id] = x; });
+  }
+  function newRound() {
+    var r = L.nextRound(bank, state);
+    state = r.state; state.day = today(); ui.exhausted = r.exhausted;
+    ui.open = {}; ui.more = {};
+    save();
+  }
+  // Hämtar frågebanken på nytt (nya frågor läggs till dagligen; en öppen hemskärmsapp laddar inte om själv).
+  function refreshBank() {
+    return fetch("questions.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var before = bank.length;
+        setBank(data);
+        if (bank.length !== before) {
+          if (ui.exhausted && L.unseenCount(bank, state) > 0) ui.exhausted = false;
+          var left = L.unseenCount(bank, state);
+          subtitle.textContent = "Omgång " + state.round + " · " + left + " nya frågor kvar av " + bank.length;
+          if (document.getElementById("results")) { renderResults(); renderStats(); renderAbout(); }
+        }
+      }).catch(function () {});
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -31,15 +66,12 @@
   }
 
   function start(data) {
-    bank = L.dedupe(data);
-    byId = {};
-    bank.forEach(function (x) { byId[x.id] = x; });
+    setBank(data);
     state = L.sanitize(load(), bank);
-    if (state.current.length === 0) {
-      var r = L.nextRound(bank, state);
-      state = r.state;
-      ui.exhausted = r.exhausted;
-    }
+    // Se till att allt i pågående omgång räknas som sett (äldre sparad data).
+    state.current.forEach(function (c) { if (state.seen.indexOf(c.id) < 0) state.seen.push(c.id); });
+    // En färdigbedömd omgång från en tidigare dag ersätts av en ny när appen öppnas.
+    if (state.current.length === 0 || (allJudged() && state.day !== today())) newRound();
     save();
     renderAll();
   }
@@ -182,18 +214,15 @@
       renderCards(); afterChange();
     }
     else if (act === "next") {
-      var r = L.nextRound(bank, state);
-      state = r.state; ui.exhausted = r.exhausted;
-      ui.open = {}; ui.more = {};
-      save(); renderAll(); scrollToFirst();
+      b.disabled = true;
+      var go = function () { newRound(); renderAll(); scrollToFirst(); };
+      refreshBank().then(go, go);
     }
     else if (act === "top") scrollToFirst();
     else if (act === "resetall") {
       if (confirm("Nollställa allt? Dina sparade fel, sedda frågor och statistik raderas.")) {
         state = L.emptyState();
-        var r2 = L.nextRound(bank, state);
-        state = r2.state; ui.exhausted = r2.exhausted; ui.open = {}; ui.more = {};
-        save(); renderAll(); scrollToFirst();
+        newRound(); renderAll(); scrollToFirst();
       }
     }
   });
@@ -202,6 +231,15 @@
     var f = document.getElementById("fab");
     if (f) f.hidden = window.scrollY < 500;
   }, { passive: true });
+
+  // Appen återupptas ofta från bakgrunden utan omladdning (iPhone): hämta nya frågor då.
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || !state) return;
+    refreshBank().then(function () {
+      if (allJudged() && state.day !== today()) { newRound(); renderAll(); scrollToFirst(); }
+    });
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted && state) refreshBank(); });
 
   function fail(msg) {
     app.innerHTML = '<div class="err">' + esc(msg) + "</div>";
@@ -214,8 +252,13 @@
     .catch(function () { fail("Kunde inte ladda frågorna. Kontrollera din anslutning och ladda om sidan."); });
 
   if ("serviceWorker" in navigator) {
+    var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+    // Ny service worker tar över -> ladda om en gång så att den nya appen används (framgången ligger kvar i localStorage).
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      navigator.serviceWorker.register("sw.js").then(function (reg) { reg.update(); }).catch(function () {});
     });
   }
 })();

@@ -22,7 +22,8 @@ function playRound(pRight) {
 }
 assert.strictEqual(st.current.length, 10);
 // första omgången ska ha de nyaste frågorna
-const newest = bank.filter(b => b.added === "2026-11-28").map(b => b.id);
+const maxAdded = bank.map(b => b.added).sort().pop();
+const newest = bank.filter(b => b.added === maxAdded).map(b => b.id);
 assert.strictEqual(st.current.filter(c => newest.includes(c.id)).length, Math.min(10, newest.length), "nyaste först");
 while (true) {
   playRound(0.7); rounds++;
@@ -61,11 +62,26 @@ const small = bank.slice(0, 12);
 let s2 = L.nextRound(small, L.emptyState(), rng).state;
 s2 = L.nextRound(small, s2, rng).state;
 assert(L.nextRound(small, s2, rng).exhausted);
-const bigger = small.concat([{ id: 9001, q: "Ny?", a: "Ja", more: "x", added: "2026-12-01" }]);
+const bigger = small.concat([{ id: 9001, q: "Ny?", a: "Ja", more: "x", added: "9999-12-31" }]);
 const s3 = L.nextRound(bigger, s2, rng); assert(!s3.exhausted && s3.state.current[0].id === 9001);
 // 5) statistik
 let s4 = L.nextRound(bank, L.emptyState(), rng).state;
 s4.current.forEach((c, i) => c.mark = i < 6 ? "ratt" : "fel");
 s4 = L.nextRound(bank, s4, rng).state;
 assert.deepStrictEqual(s4.stats, { rounds: 1, right: 6, judged: 10 });
+// 6) Regression: spela omgång, Ny omgång -> 10 olika osedda frågor, även efter att banken vuxit
+{
+  const old = bank.filter(b => b.added !== maxAdded);
+  let s = L.nextRound(old, L.emptyState(), rng).state;
+  const first = s.current.map(c => c.id);
+  s.current.forEach(c => c.mark = "ratt");
+  const grown = L.nextRound(bank, s, rng).state;
+  const second = grown.current.map(c => c.id);
+  assert.strictEqual(second.length, 10);
+  assert(second.every(id => !first.includes(id)), "ny omgång ska inte upprepa besvarade frågor");
+  assert(grown.current.filter(c => !c.rep && newest.includes(c.id)).length === Math.min(10, newest.length), "nyast först");
+  // gammalt sparat tillstånd utan nya fält ska fungera
+  const legacy = JSON.parse(JSON.stringify(s)); delete legacy.day; delete legacy.counted;
+  assert.strictEqual(L.nextRound(bank, legacy, rng).state.current.length, 10);
+}
 console.log("Alla logiktester OK");

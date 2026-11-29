@@ -44,3 +44,7 @@ git add questions.json && git commit -m "Nya frågor $(date +%F)" && git push
 
 `append.js` tar en JSON-fil med en array av `{q, a, d, more}`, tilldelar nästa lediga id, sätter `added` till dagens datum,
 hoppar över frågor som redan finns och skriver till `questions.json`. GitHub Pages publicerar om automatiskt inom ~1 minut.
+
+## Tester
+`node test.js` (logik) och `npm i --no-save jsdom && node test-dom.js` (gränssnitt). Testerna använder dynamiska datum.
+Vid ändring av appfiler: höj `?v=` i `index.html` och `CACHE` i `sw.js` så att installerade hemskärmsappar uppdateras.
