@@ -4110,5 +4110,77 @@
   "d": "",
   "more": "En rät vinkel bildas till exempel i hörnet på ett kvadratiskt papper. Mindre vinklar kallas spetsiga och större trubbiga. En triangel med en rät vinkel kallas rätvinklig.",
   "added": "2026-11-29"
+ },
+ {
+  "id": 519,
+  "q": "Vilket grundämne har den kemiska beteckningen Na?",
+  "a": "Natrium",
+  "d": "",
+  "more": "Beteckningen kommer från latinets natrium. Natrium är en reaktiv alkalimetall. Tillsammans med klor bildar det vanligt koksalt, natriumklorid.",
+  "added": "2026-11-30"
+ },
+ {
+  "id": 520,
+  "q": "Vilket år började första världskriget?",
+  "a": "1914",
+  "d": "",
+  "more": "Kriget utlöstes efter mordet på ärkehertig Franz Ferdinand i Sarajevo i juni 1914. Stormakternas allianser drog snabbt in många länder. Kriget slutade med vapenstilleståndet 1918.",
+  "added": "2026-11-30"
+ },
+ {
+  "id": 521,
+  "q": "Vilken är den största planeten i solsystemet?",
+  "a": "Jupiter",
+  "d": "",
+  "more": "Jupiter är en gasjätte med mer än elva gånger jordens diameter. Planeten har den stora röda fläcken, en jättelik storm. Den är mer massiv än alla andra planeter tillsammans.",
+  "added": "2026-11-30"
+ },
+ {
+  "id": 522,
+  "q": "Vem skrev pjäsen Romeo och Julia?",
+  "a": "William Shakespeare",
+  "d": "",
+  "more": "Pjäsen skrevs troligen på 1590-talet. Den handlar om två unga älskande från fientliga familjer i Verona. Den är en av världens mest spelade pjäser.",
+  "added": "2026-11-30"
+ },
+ {
+  "id": 523,
+  "q": "Hur många minuter är det i ett dygn?",
+  "a": "1 440",
+  "d": "",
+  "more": "Ett dygn har 24 timmar och varje timme 60 minuter. 24 gånger 60 blir 1 440. Det motsvarar 86 400 sekunder.",
+  "added": "2026-11-30"
+ },
+ {
+  "id": 524,
+  "q": "Vilken är världens största ö (exklusive kontinenter)?",
+  "a": "Grönland",
+  "d": "",
+  "more": "Grönland är en självstyrande del av Konungariket Danmark. Nästan hela ön är täckt av en enorm inlandsis. Ön har bara cirka 56 000 invånare.",
+  "added": "2026-11-30"
+ },
+ {
+  "id": 525,
+  "q": "Vilken ocean är störst?",
+  "a": "Stilla havet",
+  "d": "",
+  "more": "Stilla havet täcker ungefär en tredjedel av jordens yta. Det rymmer också Marianergraven, havens djupaste punkt. Namnet gavs av Magellan, som mötte lugnt väder.",
+  "added": "2026-11-30"
+ },
+ {
+  "id": 526,
+  "q": "Vilken sjukdom orsakar förlust av insulinproduktion i kroppen vid typ 1?",
+  "a": "Diabetes (typ 1-diabetes)",
+  "d": "",
+  "more": "Vid typ 1-diabetes förstör immunförsvaret de insulinproducerande cellerna i bukspottkörteln. Personen behöver därför tillföra insulin. Det är en annan sjukdom än typ 2-diabetes.",
+  "added": "2026-11-30"
+ },
+ {
+  "id": 527,
+  "q": "Vilket år landade människan första gången på månen?",
+  "a": "1969",
+  "d": "",
+  "more": "Apollo 11 landade i juli 1969. Neil Armstrong blev först att kliva ut, följd av Buzz Aldrin. Michael Collins väntade i omloppsbana.",
+  "added": "2026-11-30"
  }
 ]
