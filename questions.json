@@ -4430,5 +4430,29 @@
   "d": "Polarökenen.",
   "more": "En öken definieras av låg nederbörd, inte värme. Antarktis är ungefär 14 miljoner km² och därmed större än Sahara.",
   "added": "2026-12-03"
+ },
+ {
+  "id": 559,
+  "q": "Vilken grekisk filosof var Platons lärare och dömdes till döden genom giftbägare 399 f.Kr.?",
+  "a": "Sokrates",
+  "d": "",
+  "more": "Sokrates skrev själv inget; vi känner honom främst genom Platon. Han dömdes för att ha fördärvat ungdomen och inte erkänt stadens gudar.",
+  "added": "2026-12-03"
+ },
+ {
+  "id": 560,
+  "q": "Vilket hav är världens saltaste öppna hav, känt för att man flyter lätt?",
+  "a": "Döda havet",
+  "d": "Egentligen en saltsjö.",
+  "more": "Döda havet är ungefär tio gånger saltare än oceanerna. Det ligger vid jordens lägsta landpunkt.",
+  "added": "2026-12-03"
+ },
+ {
+  "id": 561,
+  "q": "Vilken svensk botaniker skapade systemet för att namnge växter och djur med två latinska namn?",
+  "a": "Carl von Linné",
+  "d": "",
+  "more": "Linné publicerade Systema Naturae och införde binär nomenklatur. Systemet används fortfarande inom biologin.",
+  "added": "2026-12-03"
  }
 ]
