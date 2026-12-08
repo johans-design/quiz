@@ -4806,5 +4806,101 @@
   "d": "",
   "more": "Levern bildar gallan, som lagras i gallblåsan. Gallan hjälper till att bryta ned fett i tunntarmen. Levern har många andra uppgifter, som att rena blodet.",
   "added": "2026-12-07"
+ },
+ {
+  "id": 606,
+  "q": "Vad heter Nya Zeelands huvudstad?",
+  "a": "Wellington",
+  "d": "",
+  "more": "Wellington ligger längst i söder på Nordön, vid Cooksundet. Den blev huvudstad 1865 och tog då över rollen från Auckland, som ligger längre norrut. Staden är känd för sitt blåsiga klimat, och parlamentsbyggnaden kallas ofta Bikupan på grund av sin runda form.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 607,
+  "q": "Vilken kemisk beteckning har koppar?",
+  "a": "Cu",
+  "d": "",
+  "more": "Beteckningen Cu kommer från latinets cuprum, som syftar på ön Cypern där koppar bröts redan i antiken. Koppar leder elektricitet mycket bra och används därför i elledningar. Tillsammans med tenn bildar den brons och tillsammans med zink mässing.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 608,
+  "q": "Vilket sund skiljer Skåne i Sverige från ön Själland i Danmark?",
+  "a": "Öresund",
+  "d": "",
+  "more": "Öresund är det smala sundet mellan Skåne och den danska ön Själland, där Köpenhamn ligger. Öresundsbron, som öppnades år 2000, förbinder Malmö med Köpenhamnsområdet. Sundet är en viktig farled mellan Östersjön och Västerhavet.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 609,
+  "q": "Vilket är världens största korallrev?",
+  "a": "Stora barriärrevet",
+  "d": "",
+  "more": "Stora barriärrevet ligger utanför Queenslands kust i nordöstra Australien och sträcker sig över 2 000 kilometer. Det består av tusentals enskilda rev och hundratals öar. Området är ett av världens artrikaste och finns med på Unescos världsarvslista.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 610,
+  "q": "Vad kallas ett instrument som mäter temperatur?",
+  "a": "Termometer",
+  "d": "",
+  "more": "En termometer visar hur varmt eller kallt något är. De vanligaste skalorna är Celsius, Fahrenheit och Kelvin. Ordet kommer från grekiskans therme, som betyder värme, och metron, som betyder mått.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 611,
+  "q": "Vilken är världens största nu levande fågel?",
+  "a": "Strutsen",
+  "d": "",
+  "more": "Strutsen lever på savanner i Afrika och kan bli över två meter hög och väga över 100 kilo. Den kan inte flyga men kan springa i omkring 70 kilometer i timmen. Strutsägget är det största ägget från ett nu levande djur.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 612,
+  "q": "Vilket afrikanskt hästdjur är känt för sina svartvita ränder?",
+  "a": "Zebran",
+  "d": "",
+  "more": "Zebror lever främst på savanner i östra och södra Afrika. Varje zebra har ett eget randmönster, ungefär som ett fingeravtryck. Forskning tyder på att ränderna bland annat gör det svårare för bitande flugor att landa på djuret.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 613,
+  "q": "Hur många spelare har ett volleybollag på planen samtidigt?",
+  "a": "Sex",
+  "d": "",
+  "more": "I volleyboll står sex spelare per lag på planen, tre vid nätet och tre längre bak. Ett lag får högst tre beröringar innan bollen måste spelas över nätet. Sporten uppfanns 1895 i USA av William G. Morgan.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 614,
+  "q": "Vilken är Skånes största stad?",
+  "a": "Malmö",
+  "d": "",
+  "more": "Malmö ligger vid Öresund i sydvästra Skåne och är Sveriges tredje största stad, efter Stockholm och Göteborg. Öresundsbron förbinder staden med Köpenhamn. Det vridna höghuset Turning Torso, ritat av Santiago Calatrava, är ett känt landmärke i Malmö.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 615,
+  "q": "Vilken kanal förbinder Medelhavet med Röda havet?",
+  "a": "Suezkanalen",
+  "d": "",
+  "more": "Suezkanalen går genom Egypten och öppnades 1869. Den gör att fartyg mellan Europa och Asien slipper segla runt hela Afrika. Kanalen är en av världens viktigaste leder för sjöfart.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 616,
+  "q": "Vilket tempel på Akropolis i Aten är tillägnat gudinnan Athena?",
+  "a": "Parthenon",
+  "d": "",
+  "more": "Parthenon byggdes på 400-talet f.Kr., under statsmannen Perikles tid. Det var ett tempel åt Athena, som var Athens skyddsgudinna. Byggnaden räknas som ett av de främsta exemplen på klassisk grekisk arkitektur.",
+  "added": "2026-12-08"
+ },
+ {
+  "id": 617,
+  "q": "Vilken fågel kan inte flyga och lever bland annat på Antarktis is?",
+  "a": "Pingvinen",
+  "d": "",
+  "more": "Pingviner är fåglar vars vingar har utvecklats till simfenor, så att de kan simma snabbt och dyka efter fisk. De lever nästan bara på södra halvklotet. Kejsarpingvinen är den största arten och häckar på isen i Antarktis.",
+  "added": "2026-12-08"
  }
 ]
