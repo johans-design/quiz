@@ -4902,5 +4902,77 @@
   "d": "",
   "more": "Pingviner är fåglar vars vingar har utvecklats till simfenor, så att de kan simma snabbt och dyka efter fisk. De lever nästan bara på södra halvklotet. Kejsarpingvinen är den största arten och häckar på isen i Antarktis.",
   "added": "2026-12-08"
+ },
+ {
+  "id": 618,
+  "q": "Vilken gas utgör störst andel av jordens atmosfär?",
+  "a": "Kväve",
+  "d": "Cirka 78 procent.",
+  "more": "Atmosfären består av ungefär 78 % kväve, 21 % syre och små mängder argon och andra gaser. Kvävet är relativt oreaktivt, så det påverkar andningen lite.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 619,
+  "q": "Vilken är Italiens huvudstad?",
+  "a": "Rom",
+  "d": "",
+  "more": "Rom ligger vid floden Tibern och har varit en stor stad i över två tusen år. Inom staden finns också Vatikanstaten, världens minsta självständiga stat.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 620,
+  "q": "Vilken är Tysklands huvudstad?",
+  "a": "Berlin",
+  "d": "",
+  "more": "Berlin var delad i öst och väst under kalla kriget. Muren stod från 1961 till 1989.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 621,
+  "q": "Vilket århundrade skedde den franska revolutionen?",
+  "a": "1700-talet",
+  "d": "Revolutionen började 1789.",
+  "more": "Den franska revolutionen avskaffade monarkin och ledde till republik. Den påverkade senare idéer om medborgerliga rättigheter i hela Europa.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 622,
+  "q": "Vilken är den största arten av stora kattdjur i världen?",
+  "a": "Tiger",
+  "d": "",
+  "more": "Sibirisk tiger är den största underarten och kan väga över 200 kilo. Tigrar har unika ränder, ungefär som fingeravtryck.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 623,
+  "q": "Vilket land är Eiffeltornet en symbol för?",
+  "a": "Frankrike",
+  "d": "",
+  "more": "Tornet byggdes till världsutställningen i Paris 1889. Det var länge världens högsta byggnad och är idag Paris främsta landmärke.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 624,
+  "q": "Vilken är den vanligaste blodgruppen-systemets benämning för universalgivare bland röda blodkroppar?",
+  "a": "0 negativ",
+  "d": "",
+  "more": "Blod av typ 0 negativ saknar A- och B-antigen och Rh-faktor, så det kan ges till de flesta patienter i akuta lägen. Därför är det viktigt på sjukhus.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 625,
+  "q": "Vilken stad är Spaniens huvudstad?",
+  "a": "Madrid",
+  "d": "",
+  "more": "Madrid ligger mitt i landet på en hög platå. Den är en av Europas högst belägna huvudstäder.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 626,
+  "q": "Vilket djur är känt för att byta färg för att smälta in i omgivningen och ha lång tunga?",
+  "a": "Kameleont",
+  "d": "",
+  "more": "Kameleonter kan ändra färg även vid humör och temperatur, inte bara kamouflage. Tungan kan skjutas ut snabbt för att fånga insekter.",
+  "added": "2026-12-09"
  }
 ]
