@@ -4974,5 +4974,45 @@
   "d": "",
   "more": "Kameleonter kan ändra färg även vid humör och temperatur, inte bara kamouflage. Tungan kan skjutas ut snabbt för att fånga insekter.",
   "added": "2026-12-09"
+ },
+ {
+  "id": 627,
+  "q": "Vilken planet i solsystemet har de mest synliga ringarna?",
+  "a": "Saturnus",
+  "d": "",
+  "more": "Saturnus ringar består mest av isbitar och stenar i storlek från korn till hus. De är extremt tunna jämfört med sin bredd.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 628,
+  "q": "Vilken europeisk huvudstad ligger vid floden Donau och delades förr i Buda och Pest?",
+  "a": "Budapest",
+  "d": "",
+  "more": "Städerna Buda och Pest slogs ihop 1873. Budapest är Ungerns huvudstad.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 629,
+  "q": "Vilket lands flagga kallas Union Jack?",
+  "a": "Storbritannien",
+  "d": "",
+  "more": "Flaggan kombinerar korsen för England, Skottland och Irland. Namnet Union Jack används ofta även om själva flaggan.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 630,
+  "q": "Vilket organ i kroppen pumpar runt blodet?",
+  "a": "Hjärtat",
+  "d": "",
+  "more": "Hjärtat slår ungefär 100 000 gånger per dygn hos en vuxen. Det har fyra rum: två förmak och två kamrar.",
+  "added": "2026-12-09"
+ },
+ {
+  "id": 631,
+  "q": "Vilken är den vanligaste blodgruppen som brukar kallas universalgivare för röda blodkroppar?",
+  "a": "0 negativ",
+  "d": "",
+  "more": "Blod av typ 0 negativ saknar A- och B-antigen och Rh-faktor och kan därför ges i akuta lägen. Det är viktigt på sjukhus.",
+  "added": "2026-12-09"
  }
 ]
