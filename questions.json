@@ -5094,5 +5094,85 @@
   "d": "",
   "more": "Nollmeridianen utgör utgångspunkt för att mäta longitud. Den bestämdes som internationell standard 1884. Den delar jorden i en östlig och en västlig halva.",
   "added": "2026-12-10"
+ },
+ {
+  "id": 642,
+  "q": "Vad heter Greklands huvudstad?",
+  "a": "Aten",
+  "d": "",
+  "more": "Aten är en av världens äldsta städer, med en historia på över 3 000 år. Akropolis med Parthenontemplet reser sig över staden. Aten ansågs vara demokratins vagga och var värd för de första moderna olympiska spelen 1896.",
+  "added": "2026-12-11"
+ },
+ {
+  "id": 643,
+  "q": "Vilken kemisk beteckning har bly?",
+  "a": "Pb",
+  "d": "",
+  "more": "Beteckningen kommer från latinets plumbum. Bly är en tung, mjuk metall som förr användes i vattenrör och bensin. I dag begränsas det kraftigt eftersom det är giftigt.",
+  "added": "2026-12-11"
+ },
+ {
+  "id": 644,
+  "q": "Vilket är människokroppens största inre organ?",
+  "a": "Levern",
+  "d": "",
+  "more": "Levern väger ungefär 1,5 kilo hos en vuxen. Den renar blodet, bildar galla och lagrar energi. Den kan dessutom återbilda delar av sig själv efter skada.",
+  "added": "2026-12-11"
+ },
+ {
+  "id": 645,
+  "q": "Vilket land tillhör Grönland, världens största ö?",
+  "a": "Danmark",
+  "d": "",
+  "more": "Grönland är en självstyrande del av danska riket. Det mesta av ön täcks av inlandsis. De flesta invånarna bor längs sydvästkusten, med Nuuk som huvudstad.",
+  "added": "2026-12-11"
+ },
+ {
+  "id": 646,
+  "q": "Vilken svensk popgrupp sjöng Dancing Queen?",
+  "a": "ABBA",
+  "d": "",
+  "more": "ABBA vann Eurovision Song Contest 1974 med Waterloo. Gruppen bestod av Agnetha, Björn, Benny och Anni-Frid. Dancing Queen släpptes 1976 och blev gruppens enda singeletta i USA.",
+  "added": "2026-12-11"
+ },
+ {
+  "id": 647,
+  "q": "Vilket är det lättaste grundämnet?",
+  "a": "Väte",
+  "d": "",
+  "more": "Väte har atomnummer 1 och är det vanligaste ämnet i universum. Stjärnor som solen får sin energi av att väte fusioneras till helium. Det är också mycket brandfarligt.",
+  "added": "2026-12-11"
+ },
+ {
+  "id": 648,
+  "q": "Vilket århundrade grundades Stockholm, enligt traditionen?",
+  "a": "1200-talet",
+  "d": "",
+  "more": "Stockholm nämns i skriftliga källor från 1252, och Birger jarl förknippas ofta med grundandet. Staden växte fram vid Mälarens utlopp i Östersjön. Läget var strategiskt för handeln.",
+  "added": "2026-12-11"
+ },
+ {
+  "id": 649,
+  "q": "Vilket land ligger staden Ho Chi Minh-staden (tidigare Saigon) i?",
+  "a": "Vietnam",
+  "d": "",
+  "more": "Staden hette Saigon fram till 1976, då den döptes om efter Ho Chi Minh. Det är landets största stad men inte huvudstaden. Huvudstaden är Hanoi.",
+  "added": "2026-12-11"
+ },
+ {
+  "id": 650,
+  "q": "Vilken kemisk beteckning har kalcium?",
+  "a": "Ca",
+  "d": "",
+  "more": "Kalcium är viktigt för skelett och tänder. Mjölkprodukter är en vanlig källa i kosten. Grundämnet är också en huvudbeståndsdel i kalksten och krita.",
+  "added": "2026-12-11"
+ },
+ {
+  "id": 651,
+  "q": "Vilken stad är Ungerns huvudstad?",
+  "a": "Budapest",
+  "d": "",
+  "more": "Budapest bildades 1873 genom att Buda, Óbuda och Pest slogs ihop. Donau flyter genom staden och delar den i två delar. Staden är känd för sina termalbad.",
+  "added": "2026-12-11"
  }
 ]
