@@ -5638,5 +5638,101 @@
   "d": "",
   "more": "Norrsken uppstår när laddade partiklar från solen krockar med gaser högt uppe i jordens atmosfär. Kollisionerna får gaserna att lysa, oftast i grönt men ibland även i rött eller violett. I Sverige syns norrsken oftast i norr, men vid kraftig solaktivitet kan det ses även längre söderut.",
   "added": "2026-12-16"
+ },
+ {
+  "id": 710,
+  "q": "Vilket århundrade ingicks Kalmarunionen, som förenade Danmark, Norge och Sverige under en gemensam monark?",
+  "a": "1300-talet",
+  "d": "",
+  "more": "Kalmarunionen ingicks 1397 i Kalmar, då Erik av Pommern kröntes till kung över de tre nordiska rikena. Unionen hade förberetts av drottning Margareta, som redan styrde länderna. Den varade med avbrott fram till början av 1500-talet, då Sverige lämnade unionen.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 711,
+  "q": "Vilket land tillhör Påskön i Stilla havet, som är känd för sina stora stenstatyer kallade moai?",
+  "a": "Chile",
+  "d": "",
+  "more": "Påskön, som på det lokala språket heter Rapa Nui, ligger långt ute i sydöstra Stilla havet och tillhör Chile. Ön är känd för hundratals stora stenstatyer, moai, som restes av öns befolkning för flera hundra år sedan. Statyerna tros föreställa förfäder och står ofta på stenplattformar.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 712,
+  "q": "Vilket hormon frisätts i kroppen vid stress eller fara och får bland annat hjärtat att slå snabbare?",
+  "a": "Adrenalin",
+  "d": "",
+  "more": "Adrenalin bildas främst i binjurarna och frisätts när kroppen förbereder sig på att fly eller kämpa. Det ökar pulsen, höjer blodtrycket och gör att musklerna får mer syre och energi. Därför kallas det ofta för ett stresshormon.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 713,
+  "q": "Vilken vintersport går ut på att skjuta tunga stenar över isen mot ett runt målområde som kallas boet?",
+  "a": "Curling",
+  "d": "",
+  "more": "I curling tävlar två lag om att placera sina stenar närmare mitten av boet än motståndarna. Spelare sopar isen framför stenen för att påverka hur långt och i vilken riktning den glider. Sporten är olympisk och är särskilt populär i länder som Kanada, Sverige och Skottland.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 714,
+  "q": "Vilken ögrupp i Stilla havet, som tillhör Ecuador, blev känd genom Charles Darwins observationer av unika djurarter?",
+  "a": "Galápagosöarna",
+  "d": "",
+  "more": "Galápagosöarna ligger ungefär 1 000 kilometer väster om Sydamerikas kust och tillhör Ecuador. Darwin besökte öarna 1835 under resan med HMS Beagle och såg bland annat finkar och jättesköldpaddor som skilde sig mellan öarna. Öarna är i dag nationalpark och finns med på Unescos världsarvslista.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 715,
+  "q": "Vilket stort vattenfall i södra Afrika ligger på gränsen mellan Zambia och Zimbabwe?",
+  "a": "Victoriafallen",
+  "d": "",
+  "more": "Victoriafallen ligger i floden Zambezi på gränsen mellan Zambia och Zimbabwe. Fallet är drygt 1,7 kilometer brett och över 100 meter högt, och det lokala namnet Mosi-oa-Tunya betyder ungefär \"röken som dundrar\". Den skotske upptäcktsresanden David Livingstone gav fallet dess engelska namn efter drottning Victoria.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 716,
+  "q": "Vilken berömd komet återkommer till solens närhet ungefär vart 75–76:e år och syntes senast 1986?",
+  "a": "Halleys komet",
+  "d": "",
+  "more": "Halleys komet är den mest kända periodiska kometen och är uppkallad efter den engelske astronomen Edmond Halley, som förutsade dess återkomst. Den har observerats i århundraden och avbildades bland annat på Bayeuxtapeten efter att ha synts 1066. Nästa gång den väntas komma nära solen är 2061.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 717,
+  "q": "Vilken stor staty med lejonkropp och människohuvud ligger på Gizaplatån nära pyramiderna i Egypten?",
+  "a": "Sfinxen (Stora sfinxen)",
+  "d": "",
+  "more": "Stora sfinxen i Giza är en av världens största och äldsta bevarade monumentalskulpturer. Den har en lejonkropp och ett människohuvud och anses oftast ha huggits ut under farao Chefrens tid. Statyn är huggen direkt ur kalkstenen på platsen och ligger strax intill pyramiderna.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 718,
+  "q": "Vilket århundrade drabbades Europa av digerdöden, den stora pestepidemin som dödade en stor del av befolkningen?",
+  "a": "1300-talet",
+  "d": "",
+  "more": "Digerdöden var en pestepidemi som spreds över Europa från slutet av 1340-talet. Sjukdomen orsakas av bakterien Yersinia pestis, som bland annat spreds via loppor på gnagare. En stor del av Europas befolkning dog, och epidemin fick stora följder för samhället och ekonomin.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 719,
+  "q": "Vilken stad är helig inom både judendomen, kristendomen och islam?",
+  "a": "Jerusalem",
+  "d": "",
+  "more": "För judar är Jerusalem helig bland annat genom Västra muren, en rest av muren kring det gamla templets område. För kristna är staden knuten till Jesu korsfästelse och uppståndelse, och för muslimer är Klippmoskén och al-Aqsamoskén viktiga helgedomar. Staden har därför stor religiös och politisk betydelse.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 720,
+  "q": "Vilken nationalpark i USA är känd för sina gejsrar, bland annat Old Faithful, och räknas som världens första nationalpark?",
+  "a": "Yellowstone",
+  "d": "",
+  "more": "Yellowstone nationalpark ligger främst i delstaten Wyoming och blev nationalpark 1872, vilket gör den till världens första. Området har mycket gejsrar och varma källor, och gejsern Old Faithful är den mest kända. I parken lever också bland annat bison, älg och varg.",
+  "added": "2026-12-17"
+ },
+ {
+  "id": 721,
+  "q": "Vilket instrument har en magnetisk nål som pekar mot norr och används för att bestämma väderstreck?",
+  "a": "Kompassen",
+  "d": "",
+  "more": "En magnetisk kompass har en nål som ställer in sig efter jordens magnetfält och därför pekar ungefär mot norr. Kompassen användes tidigt i Kina och blev senare ett viktigt hjälpmedel för sjöfarare. Kompasser används fortfarande, även om GPS ofta kompletterar dem.",
+  "added": "2026-12-17"
  }
 ]
