@@ -5734,5 +5734,101 @@
   "d": "",
   "more": "En magnetisk kompass har en nål som ställer in sig efter jordens magnetfält och därför pekar ungefär mot norr. Kompassen användes tidigt i Kina och blev senare ett viktigt hjälpmedel för sjöfarare. Kompasser används fortfarande, även om GPS ofta kompletterar dem.",
   "added": "2026-12-17"
+ },
+ {
+  "id": 722,
+  "q": "Vilket är Nordens högsta berg, som ligger i Norge?",
+  "a": "Galdhøpiggen",
+  "d": "",
+  "more": "Galdhøpiggen ligger i fjällområdet Jotunheimen i Norge och är 2 469 meter högt. Det är den högsta bergstoppen i Norge och i hela Norden. Berget är ett populärt mål för fjällvandrare, och toppen nås ofta via glaciären Styggebrean.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 723,
+  "q": "Vilket är Sveriges till ytan största landskap?",
+  "a": "Lappland",
+  "d": "",
+  "more": "Lappland är Sveriges nordligaste landskap och omfattar ungefär en fjärdedel av landets yta. Här finns fjäll, stora skogar och vidsträckta myrmarker, och landskapet är en viktig del av samernas traditionella områden. I Lappland ligger också Sveriges högsta berg, Kebnekaise.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 724,
+  "q": "Vilken är Sveriges näst största ö?",
+  "a": "Öland",
+  "d": "",
+  "more": "Öland är Sveriges näst största ö efter Gotland och ligger i Östersjön utanför Smålands kust. Ön är känd för Stora alvaret, ett unikt kalkstenslandskap, och södra Ölands odlingslandskap finns med på Unescos världsarvslista. Ölandsbron, som invigdes 1972, förbinder ön med fastlandet vid Kalmar.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 725,
+  "q": "Vilket djur räknas som världens största landlevande rovdjur?",
+  "a": "Isbjörnen",
+  "d": "",
+  "more": "Isbjörnen lever i Arktis och är världens största landlevande rovdjur; stora hanar kan väga flera hundra kilo. Den är väl anpassad till kyla med tjock päls och ett lager späck under huden. Isbjörnen jagar främst sälar och är beroende av havsisen, som minskar när klimatet blir varmare.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 726,
+  "q": "Vilken fågel är känd för sin rosa fjäderdräkt, långa ben och för att ofta stå på ett ben?",
+  "a": "Flamingon",
+  "d": "",
+  "more": "Flamingor får sin rosa färg från färgämnen, så kallade karotenoider, som finns i deras föda av små kräftdjur och alger. De lever ofta i stora flockar vid grunda sjöar och laguner. Att de ofta står på ett ben tros bland annat hjälpa dem att spara energi och värme.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 727,
+  "q": "Hos vilket litet havsdjur med hästliknande huvud är det hanen som bär äggen och föder ungarna?",
+  "a": "Sjöhästen",
+  "d": "",
+  "more": "Sjöhästar är fiskar som simmar upprätt och har ett huvud som påminner om en hästs. Honan lägger sina ägg i en pung på hanens mage, och hanen bär dem tills ungarna kläcks och föds. Sjöhästar håller sig ofta fast i sjögräs eller koraller med sin gripsvans.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 728,
+  "q": "Vilken är Sveriges nordligaste stad, känd för sin stora järnmalmsgruva?",
+  "a": "Kiruna",
+  "d": "",
+  "more": "Kiruna ligger i Lappland och är Sveriges nordligaste stad. Staden växte fram kring järnmalmsbrytningen i början av 1900-talet, och gruvan är en av världens största underjordiska järnmalmsgruvor. På grund av gruvbrytningen flyttas delar av staden till ett nytt centrum.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 729,
+  "q": "Vilket svenskt landskap kallas ofta \"Sveriges trädgård\"?",
+  "a": "Blekinge",
+  "d": "",
+  "more": "Blekinge är Sveriges minsta landskap och ligger i sydöstra Sverige vid Östersjön, mellan Skåne och Småland. Det kallas ofta Sveriges trädgård tack vare sitt milda klimat och sin frodiga natur. Karlskrona, som grundades 1680 som örlogsstad, är landskapets största stad och finns med på Unescos världsarvslista.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 730,
+  "q": "Vilken stor sjö i Dalarna ligger i en ringformad struktur som bildades vid ett meteoritnedslag?",
+  "a": "Siljan",
+  "d": "",
+  "more": "Siljan i Dalarna ligger i Siljansringen, som bildades när en meteorit slog ner för ungefär 377 miljoner år sedan. Nedslaget skapade Europas största kända nedslagskrater. Runt sjön ligger orter som Mora, Leksand och Rättvik, och området är ett populärt turistmål.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 731,
+  "q": "Vem blev 1969 den första människan som gick på månen?",
+  "a": "Neil Armstrong",
+  "d": "",
+  "more": "Den amerikanske astronauten Neil Armstrong var befälhavare på Apollo 11 och klev ner på månen i juli 1969. Strax efter honom kom Buzz Aldrin, medan Michael Collins väntade i kommandomodulen i omloppsbana runt månen. Armstrongs första steg på månen följdes av en enorm tv-publik världen över.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 732,
+  "q": "Vilken fast förbindelse mellan Malmö och Köpenhamn invigdes år 2000?",
+  "a": "Öresundsbron (Öresundsförbindelsen)",
+  "d": "",
+  "more": "Öresundsförbindelsen invigdes den 1 juli 2000 och knyter samman Malmö i Sverige med Köpenhamnsområdet i Danmark. Den består av en bro, den konstgjorda ön Pepparholm och en tunnel under Öresund. Förbindelsen har både väg och järnväg och har gjort det betydligt lättare att pendla mellan Skåne och Själland.",
+  "added": "2026-12-18"
+ },
+ {
+  "id": 733,
+  "q": "Vilken val i Arktis har en lång, spiralvriden tand och kallas ibland havets enhörning?",
+  "a": "Narvalen",
+  "d": "",
+  "more": "Narvalen lever i de arktiska haven och är känd för sin långa, spiralvridna tand, som framför allt hanarna har. Tanden är egentligen en förlängd hörntand som kan bli upp till omkring tre meter lång. På grund av denna tand kallas narvalen ibland för havets enhörning.",
+  "added": "2026-12-18"
  }
 ]
