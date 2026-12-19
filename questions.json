@@ -5830,5 +5830,61 @@
   "d": "",
   "more": "Narvalen lever i de arktiska haven och är känd för sin långa, spiralvridna tand, som framför allt hanarna har. Tanden är egentligen en förlängd hörntand som kan bli upp till omkring tre meter lång. På grund av denna tand kallas narvalen ibland för havets enhörning.",
   "added": "2026-12-18"
+ },
+ {
+  "id": 734,
+  "q": "Vilket grundämne har den kemiska beteckningen Au?",
+  "a": "Guld",
+  "d": "Au kommer från latinets aurum.",
+  "more": "Guld är en tät, mjuk och gulaktig metall som är mycket motståndskraftig mot korrosion. Det har använts till smycken och valuta i flera tusen år. Beteckningen Au kommer från latinets aurum, som betyder guld.",
+  "added": "2026-12-19"
+ },
+ {
+  "id": 735,
+  "q": "Vilket århundrade utbröt franska revolutionen?",
+  "a": "1700-talet",
+  "d": "Revolutionen började 1789.",
+  "more": "Franska revolutionen inleddes 1789 med bland annat stormningen av Bastiljen. Den avskaffade den franska monarkins absoluta makt. Revolutionen fick stor betydelse för idéer om frihet och medborgerliga rättigheter i Europa.",
+  "added": "2026-12-19"
+ },
+ {
+  "id": 736,
+  "q": "Vilken stad är Italiens huvudstad?",
+  "a": "Rom",
+  "d": "",
+  "more": "Rom är Italiens huvudstad och landets största stad. Staden var centrum i det romerska riket och har många antika byggnader som Colosseum. Inom staden ligger även Vatikanstaten.",
+  "added": "2026-12-19"
+ },
+ {
+  "id": 737,
+  "q": "Vad kallas den process där växter omvandlar ljus, vatten och koldioxid till socker och syre?",
+  "a": "Fotosyntes",
+  "d": "",
+  "more": "Fotosyntesen sker främst i växternas gröna blad med hjälp av klorofyll. Där bildas socker som växten använder som energi, och syre som släpps ut. Processen är grunden för det mesta av livet på jorden.",
+  "added": "2026-12-19"
+ },
+ {
+  "id": 738,
+  "q": "Vilket land ligger längst i söder: Norge, Sverige, Finland eller Danmark?",
+  "a": "Danmark",
+  "d": "",
+  "more": "Danmark ligger längst söderut av de fyra nordiska länderna. Landet gränsar mot Tyskland och är förbundet med Sverige via Öresundsbron. Danmarks sydligaste delar ligger på ungefär 54,5 grader nordlig bredd.",
+  "added": "2026-12-19"
+ },
+ {
+  "id": 739,
+  "q": "Vilket land är känt för att ha uppfunnit pizzan i sin moderna form i staden Neapel?",
+  "a": "Italien",
+  "d": "",
+  "more": "Den moderna pizzan brukar kopplas till Neapel i Italien. Pizza Margherita, med tomat, mozzarella och basilika, är en klassiker. Neapolitansk pizzakonst finns med på Unescos lista över immateriellt kulturarv.",
+  "added": "2026-12-19"
+ },
+ {
+  "id": 740,
+  "q": "Vilken är den vanligaste blodgruppen i världen: A, B, AB eller 0?",
+  "a": "0",
+  "d": "",
+  "more": "Blodgruppen 0 är globalt sett den vanligaste, även om fördelningen varierar mellan länder. Blodgrupperna A, B, AB och 0 bestäms av ämnen på de röda blodkropparnas yta. Blodgrupperna upptäcktes av Karl Landsteiner år 1901.",
+  "added": "2026-12-19"
  }
 ]
