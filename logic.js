@@ -75,6 +75,14 @@
   }
 
   // Markerar en övningsfråga som avklarad: tas bort ur kön och upprepas inte igen.
+  function removeQuestion(state, id) {
+    state.current = state.current.filter(function (c) { return c.id !== id; });
+    state.queue = state.queue.filter(function (e) { return e.id !== id; });
+    if (!Array.isArray(state.deleted)) state.deleted = [];
+    if (state.deleted.indexOf(id) < 0) state.deleted.push(id);
+    if (state.overrides && state.overrides[id]) delete state.overrides[id];
+  }
+
   function clearPractice(state, id) {
     state.queue = state.queue.filter(function (e) { return e.id !== id; });
     state.current.forEach(function (c) { if (c.id === id) c.cleared = true; });
@@ -139,6 +147,6 @@
   }
 
   return { SIZE: SIZE, DELAY: DELAY, MAX_REP: MAX_REP, emptyState: emptyState, dedupe: dedupe,
-    nextRound: nextRound, practiceIds: practiceIds, clearPractice: clearPractice, unseenCount: unseenCount, sanitize: sanitize,
-    orderUnseen: orderUnseen };
+    nextRound: nextRound, practiceIds: practiceIds, clearPractice: clearPractice, removeQuestion: removeQuestion,
+    unseenCount: unseenCount, sanitize: sanitize, orderUnseen: orderUnseen };
 });

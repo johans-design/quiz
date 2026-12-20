@@ -1,5 +1,5 @@
 /* Service worker: nätverk först (så nya frågor syns direkt), cache som reserv offline. */
-var CACHE = "quiz-v3";
+var CACHE = "quiz-v4";
 var SHELL = ["./", "index.html", "style.css", "app.js", "logic.js", "questions.json", "manifest.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 

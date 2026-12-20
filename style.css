@@ -67,3 +67,18 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 .list .chev{color:var(--muted)}
 .list .pans{margin-top:6px}
 .list .pans .row{margin-top:8px}
+
+.ai-box{margin-top:10px;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.ai-label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.ai-input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical;min-height:56px}
+.ai-input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ai-actions{display:flex;gap:8px;margin-top:8px}
+.ai-report-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ai-sub{flex:1;min-width:130px;font-size:14px;min-height:40px;padding:8px 10px}
+.ai-status{margin-top:8px;font-size:14px;color:var(--muted)}
+.ai-err{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:14px;background:var(--bad-bg);color:var(--bad)}
+.ai-ok{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:14px;background:var(--good-bg);color:var(--good)}
+.ai-thread{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ai-msg{padding:9px 11px;border-radius:10px;font-size:14px;line-height:1.45;word-wrap:break-word}
+.ai-msg.user{background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.ai-msg.bot{background:var(--card);border-left:3px solid var(--accent);color:var(--text)}

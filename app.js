@@ -2,15 +2,17 @@
   "use strict";
   var L = window.QuizLogic;
   var KEY = "allmanbildningsquiz.v1";
+  var API_BASE = window.QUIZ_API_BASE || "https://quiz-api.johans-quiz.workers.dev";
   var bank = [];
   var byId = {};
   var state = null;
   var ui = { open: {}, more: {}, popen: {}, pmore: {}, exhausted: false };
+  var ai = {};
   var app = document.getElementById("app");
   var subtitle = document.getElementById("subtitle");
   var storageOk = true;
 
-  var VERSION = "3";
+  var VERSION = "4";
   function today() {
     try { return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" }); }
     catch (e) { return new Date().toISOString().slice(0, 10); }
@@ -18,8 +20,25 @@
   function allJudged() {
     return state.current.length > 0 && state.current.every(function (c) { return c.mark === "ratt" || c.mark === "fel"; });
   }
+  function isDeleted(id) {
+    return !!(state && Array.isArray(state.deleted) && state.deleted.indexOf(id) >= 0);
+  }
+  function applyLocalEdits(data) {
+    var overrides = (state && state.overrides) || {};
+    var out = [];
+    data.forEach(function (x) {
+      if (!x || isDeleted(x.id)) return;
+      var ov = overrides[x.id];
+      if (ov) {
+        out.push({ id: x.id, q: ov.q, a: ov.a, d: ov.d || "", more: ov.more || "", added: x.added });
+      } else {
+        out.push(x);
+      }
+    });
+    return out;
+  }
   function setBank(data) {
-    bank = L.dedupe(data);
+    bank = L.dedupe(applyLocalEdits(data));
     byId = {};
     bank.forEach(function (x) { byId[x.id] = x; });
   }
@@ -51,6 +70,15 @@
     });
   }
 
+  function nl2br(s) {
+    return esc(s).replace(/\n/g, "<br>");
+  }
+
+  function getAi(id) {
+    if (!ai[id]) ai[id] = { draft: "", busy: false, mode: null, history: [], notice: "", error: "" };
+    return ai[id];
+  }
+
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
@@ -66,8 +94,9 @@
   }
 
   function start(data) {
+    state = load();
     setBank(data);
-    state = L.sanitize(load(), bank);
+    state = L.sanitize(state, bank);
     // Se till att allt i pågående omgång räknas som sett (äldre sparad data).
     state.current.forEach(function (c) { if (state.seen.indexOf(c.id) < 0) state.seen.push(c.id); });
     // En färdigbedömd omgång från en tidigare dag ersätts av en ny när appen öppnas.
@@ -80,9 +109,13 @@
     return state.stats.judged ? Math.round((100 * state.stats.right) / state.stats.judged) + " %" : "–";
   }
 
-  function renderAll() {
+  function updateSubtitle() {
     var left = L.unseenCount(bank, state);
     subtitle.textContent = "Omgång " + state.round + " · " + left + " nya frågor kvar av " + bank.length;
+  }
+
+  function renderAll() {
+    updateSubtitle();
     app.innerHTML =
       '<h2 id="top-h">Frågor, omgång ' + state.round + "</h2>" +
       '<div id="cards"></div>' +
@@ -92,6 +125,34 @@
       '<h2>Om quizet</h2><div id="about" class="card pad"></div>' +
       '<button id="fab" class="btn primary fab" data-act="top" hidden>Till första frågan ↑</button>';
     renderCards(); renderResults(); renderPractice(); renderStats(); renderAbout();
+  }
+
+  function aiBoxHtml(q, scope) {
+    var a = getAi(q.id);
+    var inId = "ai-in-" + scope + "-" + q.id;
+    var dis = a.busy ? " disabled" : "";
+    var h = '<div class="ai-box" data-qid="' + q.id + '" data-scope="' + scope + '">';
+    h += '<label class="ai-label" for="' + inId + '">Ställ fråga, fritext</label>';
+    h += '<textarea id="' + inId + '" class="ai-input" data-ai-input="' + q.id + '" rows="2" maxlength="500" placeholder="Ställ följdfråga eller kommentera …"' + dis + '>' + esc(a.draft) + '</textarea>';
+    h += '<div class="ai-actions"><button type="button" class="btn primary grow" data-act="ai-ask"' + dis + '>Skicka fråga</button></div>';
+    if (a.busy) {
+      var msg = a.mode === "rephrase" ? "Omformulerar frågan …" : a.mode === "delete" ? "Tar bort frågan …" : "Hämtar svar …";
+      h += '<div class="ai-status" role="status">' + msg + '</div>';
+    }
+    if (a.error) h += '<div class="ai-err">' + esc(a.error) + '</div>';
+    if (a.notice) h += '<div class="ai-ok">' + esc(a.notice) + '</div>';
+    if (a.history.length) {
+      h += '<div class="ai-thread">';
+      a.history.forEach(function (m) {
+        h += '<div class="ai-msg ' + (m.role === "user" ? "user" : "bot") + '">' + nl2br(m.content) + '</div>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="ai-report-row">' +
+      '<button type="button" class="btn ai-sub" data-act="ai-rephrase"' + dis + '>Be om omformulering</button>' +
+      '<button type="button" class="btn danger ai-sub" data-act="ai-delete"' + dis + '>Ta bort fråga</button>' +
+      '</div></div>';
+    return h;
   }
 
   function cardHtml(i) {
@@ -113,7 +174,7 @@
       if (q.d) h += '<div class="d">' + esc(q.d) + "</div>";
       if (q.more) {
         h += '<button class="btn link" data-act="more" aria-expanded="' + more + '">' + (more ? "Dölj mer" : "Berätta mer") + "</button>";
-        if (more) h += '<div class="more">' + esc(q.more) + "</div>";
+        if (more) h += '<div class="more">' + esc(q.more) + "</div>" + aiBoxHtml(q, "card");
       }
       h += '<div class="row"><button class="btn grow wrong' + (c.mark === "fel" ? " on" : "") +
         '" data-act="fel">Hade fel</button><button class="btn grow right' + (c.mark === "ratt" ? " on" : "") +
@@ -133,6 +194,12 @@
     var t = document.createElement("div");
     t.innerHTML = cardHtml(i);
     old.replaceWith(t.firstChild);
+  }
+  function rerenderQuestion(qid) {
+    for (var i = 0; i < state.current.length; i++) {
+      if (state.current[i].id === qid) renderCard(i);
+    }
+    if (L.practiceIds(state).indexOf(qid) >= 0) renderPractice();
   }
 
   function renderResults() {
@@ -159,6 +226,7 @@
     var h = '<h2>Frågor att öva på (' + ids.length + ')</h2><div class="card pad"><ul class="list">';
     ids.forEach(function (id) {
       var q = byId[id];
+      if (!q) return;
       var o = !!ui.popen[id], m = !!ui.pmore[id];
       h += '<li data-pid="' + id + '"><button class="pq" data-act="ptoggle" aria-expanded="' + o + '">' +
         '<span>' + esc(q.q) + '</span><span class="chev" aria-hidden="true">' + (o ? "▴" : "▾") + "</span></button>";
@@ -167,7 +235,7 @@
         if (q.d) h += '<div class="d">' + esc(q.d) + "</div>";
         if (q.more) {
           h += '<button class="btn link" data-act="pmore" aria-expanded="' + m + '">' + (m ? "Dölj mer" : "Berätta mer") + "</button>";
-          if (m) h += '<div class="more">' + esc(q.more) + "</div>";
+          if (m) h += '<div class="more">' + esc(q.more) + "</div>" + aiBoxHtml(q, "practice");
         }
         h += '<div class="row"><button class="btn grow right" data-act="pclear">Kan denna nu ✓</button></div></div>';
       } else h += '<div class="small muted">Tryck för att visa svaret</div>';
@@ -207,10 +275,126 @@
     window.scrollTo(0, 0);
   }
 
+  function postJson(path, payload) {
+    return fetch(API_BASE + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) throw new Error(data.error || "Fel (" + r.status + ")");
+        return data;
+      });
+    });
+  }
+
+  function handleAiAsk(qid) {
+    var q = byId[qid], a = getAi(qid);
+    if (!q || a.busy) return;
+    var text = (a.draft || "").trim();
+    if (!text) {
+      a.error = "Skriv en fråga i rutan först.";
+      a.notice = "";
+      rerenderQuestion(qid);
+      return;
+    }
+    a.busy = true; a.mode = "ask"; a.error = ""; a.notice = "";
+    rerenderQuestion(qid);
+    var prevHistory = a.history.slice(-6);
+    postJson("/ask", {
+      questionId: q.id, q: q.q, a: q.a, d: q.d || "", more: q.more || "",
+      userQuestion: text, history: prevHistory
+    }).then(function (res) {
+      a.busy = false; a.mode = null;
+      a.history.push({ role: "user", content: text });
+      a.history.push({ role: "assistant", content: res.answer || "" });
+      a.draft = "";
+      rerenderQuestion(qid);
+    }).catch(function (err) {
+      a.busy = false; a.mode = null;
+      a.error = (err && err.message) ? err.message : "Kunde inte hämta svar just nu.";
+      rerenderQuestion(qid);
+    });
+  }
+
+  function handleAiRephrase(qid) {
+    var q = byId[qid], a = getAi(qid);
+    if (!q || a.busy) return;
+    var comment = (a.draft || "").trim();
+    if (!comment) {
+      a.error = "Skriv kort i rutan vad som bör ändras eller förtydligas innan du ber om omformulering.";
+      a.notice = "";
+      rerenderQuestion(qid);
+      return;
+    }
+    a.busy = true; a.mode = "rephrase"; a.error = ""; a.notice = "";
+    rerenderQuestion(qid);
+    postJson("/report", {
+      action: "rephrase", questionId: q.id, q: q.q, a: q.a, d: q.d || "", more: q.more || "",
+      comment: comment
+    }).then(function (res) {
+      a.busy = false; a.mode = null;
+      var u = res && res.question;
+      if (u && u.q && u.a) {
+        q.q = u.q; q.a = u.a; q.d = u.d || ""; q.more = u.more || q.more;
+        if (!state.overrides) state.overrides = {};
+        state.overrides[q.id] = { q: q.q, a: q.a, d: q.d, more: q.more };
+        save();
+      }
+      a.draft = "";
+      a.notice = "Frågan har omformulerats och sparats i frågebanken.";
+      rerenderQuestion(qid);
+    }).catch(function (err) {
+      a.busy = false; a.mode = null;
+      a.error = (err && err.message) ? err.message : "Kunde inte omformulera frågan just nu.";
+      rerenderQuestion(qid);
+    });
+  }
+
+  function handleAiDelete(qid) {
+    var q = byId[qid], a = getAi(qid);
+    if (!q || a.busy) return;
+    if (!confirm("Ta bort den här frågan permanent ur quizet?")) return;
+    var comment = (a.draft || "").trim();
+    var snapshot = { questionId: q.id, q: q.q, a: q.a, d: q.d || "", more: q.more || "", comment: comment };
+    L.removeQuestion(state, q.id);
+    bank = bank.filter(function (x) { return x.id !== q.id; });
+    delete byId[q.id];
+    delete ui.open[q.id]; delete ui.more[q.id];
+    delete ui.popen[q.id]; delete ui.pmore[q.id];
+    delete ai[q.id];
+    save();
+    updateSubtitle();
+    renderCards(); renderResults(); renderPractice(); renderStats(); renderAbout();
+    postJson("/report", {
+      action: "delete", questionId: snapshot.questionId, q: snapshot.q, a: snapshot.a,
+      d: snapshot.d, more: snapshot.more, comment: snapshot.comment
+    }).catch(function () {});
+  }
+
+  app.addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (t && t.hasAttribute && t.hasAttribute("data-ai-input")) {
+      var raw = t.getAttribute("data-ai-input");
+      var qid = byId[+raw] ? +raw : raw;
+      getAi(qid).draft = t.value;
+    }
+  });
+
   app.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-act]");
     if (!b) return;
     var act = b.getAttribute("data-act");
+    if (act === "ai-ask" || act === "ai-rephrase" || act === "ai-delete") {
+      var box = b.closest("[data-qid]");
+      if (!box) return;
+      var rawId = box.getAttribute("data-qid");
+      var qid = byId[+rawId] ? +rawId : rawId;
+      if (act === "ai-ask") handleAiAsk(qid);
+      else if (act === "ai-rephrase") handleAiRephrase(qid);
+      else if (act === "ai-delete") handleAiDelete(qid);
+      return;
+    }
     var card = b.closest("[data-i]");
     var i = card ? +card.getAttribute("data-i") : -1;
     var c = i >= 0 ? state.current[i] : null;

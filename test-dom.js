@@ -6,13 +6,19 @@ const fullBank = JSON.parse(fs.readFileSync(dir + "questions.json", "utf8"));
 const maxAdded = fullBank.map(b => b.added).sort().pop();
 const oldBank = fullBank.filter(b => b.added !== maxAdded);
 const ctl = { data: fullBank };
-async function boot(ls, data) {
+async function boot(ls, data, apiHandler) {
   ctl.data = data || fullBank;
   const html = fs.readFileSync(dir + "index.html", "utf8").replace(/<script src[^>]*><\/script>/g, "");
   const dom = new JSDOM(html, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
   const w = dom.window, errs = [];
   if (ls) w.localStorage.setItem(KEY, typeof ls === "string" ? ls : JSON.stringify(ls));
-  w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(ctl.data))) });
+  w.fetch = (url, opts) => {
+    if (String(url).includes("questions.json")) {
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(ctl.data))) });
+    }
+    if (apiHandler) return apiHandler(String(url), opts || {});
+    return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve({ error: "No mock" }) });
+  };
   w.confirm = () => true; w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
   w.addEventListener("error", e => errs.push(e.message));
   w.eval(fs.readFileSync(dir + "logic.js", "utf8")); w.eval(fs.readFileSync(dir + "app.js", "utf8"));
@@ -102,6 +108,86 @@ function answerAll(d, p = 0.7) {
   ({ w, d, errs } = await boot(before, fullBank));
   assert(!d.querySelector('#practice li[data-pid="' + withMore[0] + '"]'), "F: borta efter omladdning");
   assert(d.querySelector('#practice li[data-pid="' + withMore[1] + '"]'), "F: andra kvar");
+  // G) Berätta mer i huvudquizet: följdfråga (/ask), omformulering (/report), borttagning (/report)
+  const calls = [];
+  const mockApi = (url, opts) => {
+    const body = JSON.parse(opts.body || "{}");
+    calls.push({ url, body });
+    if (url.endsWith("/ask")) {
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({ answer: "Svar på: " + body.userQuestion }) });
+    }
+    if (url.endsWith("/report") && body.action === "rephrase") {
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({
+          ok: true, action: "rephrase",
+          question: { id: body.questionId, q: "Omformulerad fråga?", a: "Nytt svar", d: "Ny detalj", more: "Ny fördjupning." }
+        })
+      });
+    }
+    if (url.endsWith("/report") && body.action === "delete") {
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, action: "delete", questionId: body.questionId }) });
+    }
+    return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve({ error: "404" }) });
+  };
+  ({ w, d, errs } = await boot(null, fullBank, mockApi));
+  const card0 = () => d.querySelector('#cards article[data-i="0"]');
+  card0().querySelector("[data-act=toggle]").click();
+  card0().querySelector("[data-act=more]").click();
+  assert(card0().querySelector(".ai-box"), "G: ai-box visas i Berätta mer");
+  // Klick inne i ai-box ska INTE fälla ihop kortet
+  card0().querySelector(".ai-input").click();
+  assert(card0().querySelector(".ai-box"), "G: kortet förblir öppet");
+  // Ställ följdfråga + uppföljning
+  const setVal = (el, val) => { el.value = val; el.dispatchEvent(new w.Event("input", { bubbles: true })); };
+  setVal(card0().querySelector(".ai-input"), "Varför då?");
+  card0().querySelector("[data-act=ai-ask]").click(); await wait();
+  assert(card0().querySelector(".ai-thread").textContent.includes("Svar på: Varför då?"), "G: AI-svar visas");
+  setVal(card0().querySelector(".ai-input"), "Berätta ännu mer!");
+  card0().querySelector("[data-act=ai-ask]").click(); await wait();
+  assert.strictEqual(calls.filter(c => c.url.endsWith("/ask")).length, 2, "G: två /ask-anrop");
+  assert.strictEqual(calls[1].body.history.length, 2, "G: historik skickas med");
+  // Omformulering utan kommentar -> uppmaning, inget anrop
+  card0().querySelector("[data-act=ai-rephrase]").click(); await wait();
+  assert(card0().querySelector(".ai-err"), "G: uppmaning vid tom kommentar");
+  assert.strictEqual(calls.filter(c => c.url.endsWith("/report")).length, 0, "G: inget report-anrop vid tom kommentar");
+  // Omformulering med kommentar
+  const qid0 = st(w).current[0].id;
+  setVal(card0().querySelector(".ai-input"), "Förtydliga frågan");
+  card0().querySelector("[data-act=ai-rephrase]").click(); await wait();
+  assert.strictEqual(card0().querySelector(".t").textContent, "Omformulerad fråga?", "G: frågan uppdaterad direkt");
+  assert.strictEqual(card0().querySelector(".a").textContent, "Nytt svar", "G: svaret uppdaterat direkt");
+  assert(card0().querySelector(".ai-ok"), "G: bekräftelse visas");
+  // Omladdning med gammal questions.json behåller omformuleringen lokalt
+  ({ w, d, errs } = await boot(st(w), fullBank, mockApi));
+  assert.strictEqual(d.querySelector('#cards article[data-i="0"] .t').textContent, "Omformulerad fråga?", "G: omformulering kvar efter omladdning");
+  // Ta bort fråga
+  d.querySelector('#cards article[data-i="0"] [data-act=toggle]').click();
+  d.querySelector('#cards article[data-i="0"] [data-act=more]').click();
+  d.querySelector('#cards article[data-i="0"] [data-act=ai-delete]').click(); await wait();
+  assert(calls.some(c => c.url.endsWith("/report") && c.body.action === "delete" && c.body.questionId === qid0), "G: delete skickad");
+  assert.strictEqual(d.querySelectorAll("#cards article").length, 9, "G: borttagen ur korten direkt");
+  assert(st(w).deleted.includes(qid0), "G: sparad i deleted");
+  // Omladdning med gammal questions.json -> frågan dyker inte upp igen
+  ({ w, d, errs } = await boot(st(w), fullBank, mockApi));
+  assert(!st(w).current.some(c => c.id === qid0), "G: borttagen efter omladdning");
+
+  // H) Berätta mer i "Frågor att öva på": följdfråga + borttagning
+  const ps2 = { v: 1, round: 3, seen: withMore, queue: withMore.map(id => ({ id, last: 2 })),
+    current: [], stats: { rounds: 2, right: 5, judged: 10 }, day: "2000-01-01" };
+  ({ w, d, errs } = await boot(ps2, fullBank, mockApi));
+  const pli0 = () => d.querySelector('#practice li[data-pid="' + withMore[0] + '"]');
+  pli0().querySelector("[data-act=ptoggle]").click();
+  pli0().querySelector("[data-act=pmore]").click();
+  assert(pli0().querySelector(".ai-box"), "H: ai-box i övningslistan");
+  pli0().querySelector(".ai-input").click();
+  assert(pli0().querySelector(".ai-box"), "H: övningspost förblir öppen");
+  setVal(pli0().querySelector(".ai-input"), "Test i övning?");
+  pli0().querySelector("[data-act=ai-ask]").click(); await wait();
+  assert(pli0().querySelector(".ai-thread").textContent.includes("Svar på: Test i övning?"), "H: AI-svar i övningslistan");
+  pli0().querySelector("[data-act=ai-delete]").click(); await wait();
+  assert(!d.querySelector('#practice li[data-pid="' + withMore[0] + '"]'), "H: borttagen ur övningslistan");
+
   assert.deepStrictEqual(errs, []);
   console.log("DOM-tester OK");
 })().catch(e => { console.error(e); process.exit(1); });

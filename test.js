@@ -95,4 +95,19 @@ assert.deepStrictEqual(s4.stats, { rounds: 1, right: 6, judged: 10 });
   assert(n.queue.every(e => !ids.includes(e.id)), "avklarade upprepas inte");
   assert(n.current.every(c => !(c.rep && ids.includes(c.id))));
 }
+// 7) Fråga 692 borttagen, 231 kvar, och removeQuestion fungerar
+assert(!bank.some(b => b.id === 692), "fråga 692 ska vara borttagen");
+assert(bank.some(b => b.id === 231), "fråga 231 ska finnas kvar");
+{
+  const id0 = bank[0].id, id1 = bank[1].id;
+  let s = L.emptyState(); s.round = 2;
+  s.current = [{ id: id0, rep: false, mark: "fel" }, { id: id1, rep: false, mark: null }];
+  s.queue = [{ id: id0, last: 1 }];
+  s.overrides = { [id0]: { q: "x", a: "y", d: "", more: "z" } };
+  L.removeQuestion(s, id0);
+  assert(!s.current.some(c => c.id === id0), "borta ur current");
+  assert(!s.queue.some(e => e.id === id0), "borta ur queue");
+  assert(s.deleted.includes(id0), "sparat i deleted");
+  assert(!s.overrides[id0], "override rensat");
+}
 console.log("Alla logiktester OK");
