@@ -61,3 +61,9 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .small{font-size:14px;color:var(--muted)}
 .err{background:var(--bad-bg);color:var(--bad);border-radius:12px;padding:14px}
+
+.list .pq{all:unset;box-sizing:border-box;display:flex;gap:8px;justify-content:space-between;width:100%;cursor:pointer;font:inherit;color:inherit}
+.list .pq:focus-visible{outline:2px solid var(--line);border-radius:6px}
+.list .chev{color:var(--muted)}
+.list .pans{margin-top:6px}
+.list .pans .row{margin-top:8px}

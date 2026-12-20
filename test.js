@@ -84,4 +84,15 @@ assert.deepStrictEqual(s4.stats, { rounds: 1, right: 6, judged: 10 });
   const legacy = JSON.parse(JSON.stringify(s)); delete legacy.day; delete legacy.counted;
   assert.strictEqual(L.nextRound(bank, legacy, rng).state.current.length, 10);
 }
+{
+  const ids = bank.slice(0, 3).map(b => b.id);
+  let s = L.emptyState(); s.round = 4; s.queue = [{ id: ids[0], last: 2 }];
+  s.current = [{ id: ids[1], rep: false, mark: "fel" }, { id: ids[2], rep: true, mark: null }];
+  assert.deepStrictEqual(L.practiceIds(s), [ids[0], ids[1]]);
+  L.clearPractice(s, ids[0]); L.clearPractice(s, ids[1]); L.clearPractice(s, ids[2]);
+  assert.deepStrictEqual(L.practiceIds(s), [], "avklarade försvinner");
+  const n = L.nextRound(bank, s, rng).state;
+  assert(n.queue.every(e => !ids.includes(e.id)), "avklarade upprepas inte");
+  assert(n.current.every(c => !(c.rep && ids.includes(c.id))));
+}
 console.log("Alla logiktester OK");

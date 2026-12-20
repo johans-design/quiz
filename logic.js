@@ -57,7 +57,7 @@
   function pending(state, round) {
     var q = state.queue.slice();
     state.current.forEach(function (c) {
-      if (c.mark === "fel" || (c.rep && c.mark !== "ratt")) {
+      if (!c.cleared && (c.mark === "fel" || (c.rep && c.mark !== "ratt"))) {
         q = q.filter(function (e) { return e.id !== c.id; });
         q.push({ id: c.id, last: round });
       }
@@ -69,9 +69,16 @@
     var out = [];
     state.queue.forEach(function (e) { if (out.indexOf(e.id) < 0) out.push(e.id); });
     state.current.forEach(function (c) {
-      if (c.mark === "fel" && out.indexOf(c.id) < 0) out.push(c.id);
+      if (c.mark === "fel" && !c.cleared && out.indexOf(c.id) < 0) out.push(c.id);
     });
     return out;
+  }
+
+  // Markerar en övningsfråga som avklarad: tas bort ur kön och upprepas inte igen.
+  function clearPractice(state, id) {
+    state.queue = state.queue.filter(function (e) { return e.id !== id; });
+    state.current.forEach(function (c) { if (c.id === id) c.cleared = true; });
+    return state;
   }
 
   function unseenCount(bank, state) {
@@ -132,6 +139,6 @@
   }
 
   return { SIZE: SIZE, DELAY: DELAY, MAX_REP: MAX_REP, emptyState: emptyState, dedupe: dedupe,
-    nextRound: nextRound, practiceIds: practiceIds, unseenCount: unseenCount, sanitize: sanitize,
+    nextRound: nextRound, practiceIds: practiceIds, clearPractice: clearPractice, unseenCount: unseenCount, sanitize: sanitize,
     orderUnseen: orderUnseen };
 });

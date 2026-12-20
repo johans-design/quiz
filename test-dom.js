@@ -77,5 +77,31 @@ function answerAll(d, p = 0.7) {
   const sh = shown(d); ({ w, d, errs } = await boot(st(w), fullBank));
   assert.deepStrictEqual(shown(d), sh, "E"); assert(d.querySelector(".badge.bad"));
   assert.deepStrictEqual(errs, []);
+
+  // F) Frågor att öva på: dolda svar, Berätta mer, Kan denna nu
+  const withMore = fullBank.filter(b => b.more).slice(0, 2).map(b => b.id);
+  const ps = { v: 1, round: 3, seen: withMore, queue: withMore.map(id => ({ id, last: 2 })),
+    current: [], stats: { rounds: 2, right: 5, judged: 10 }, day: "2000-01-01" };
+  ({ w, d, errs } = await boot(ps, fullBank));
+  const qa = id => fullBank.find(b => b.id === id);
+  let items = d.querySelectorAll("#practice li"); assert.strictEqual(items.length, 2, "F: två övningsfrågor");
+  assert(!d.querySelector("#practice").textContent.includes(qa(withMore[0]).a) || qa(withMore[0]).q.includes(qa(withMore[0]).a), "F: svar dolt");
+  assert(!d.querySelector("#practice .la"), "F: inget svar synligt");
+  const li0 = () => d.querySelector('#practice li[data-pid="' + withMore[0] + '"]');
+  li0().querySelector("[data-act=ptoggle]").click();
+  assert(li0().querySelector(".la").textContent.includes(qa(withMore[0]).a), "F: svar visas");
+  li0().querySelector("[data-act=pmore]").click();
+  assert.strictEqual(li0().querySelector(".more").textContent, qa(withMore[0]).more, "F: berätta mer");
+  assert.strictEqual(li0().querySelector("[data-act=pmore]").textContent, "Dölj mer");
+  li0().querySelector("[data-act=ptoggle]").click(); assert(!li0().querySelector(".la"), "F: fäll ihop");
+  li0().querySelector("[data-act=ptoggle]").click();
+  li0().querySelector("[data-act=pclear]").click();
+  assert.strictEqual(d.querySelectorAll("#practice li").length, 1, "F: borttagen ur listan");
+  assert(!st(w).queue.some(e => e.id === withMore[0]), "F: sparat");
+  const before = st(w);
+  ({ w, d, errs } = await boot(before, fullBank));
+  assert(!d.querySelector('#practice li[data-pid="' + withMore[0] + '"]'), "F: borta efter omladdning");
+  assert(d.querySelector('#practice li[data-pid="' + withMore[1] + '"]'), "F: andra kvar");
+  assert.deepStrictEqual(errs, []);
   console.log("DOM-tester OK");
 })().catch(e => { console.error(e); process.exit(1); });

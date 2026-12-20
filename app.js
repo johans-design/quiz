@@ -5,12 +5,12 @@
   var bank = [];
   var byId = {};
   var state = null;
-  var ui = { open: {}, more: {}, exhausted: false };
+  var ui = { open: {}, more: {}, popen: {}, pmore: {}, exhausted: false };
   var app = document.getElementById("app");
   var subtitle = document.getElementById("subtitle");
   var storageOk = true;
 
-  var VERSION = "2";
+  var VERSION = "3";
   function today() {
     try { return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" }); }
     catch (e) { return new Date().toISOString().slice(0, 10); }
@@ -159,7 +159,19 @@
     var h = '<h2>Frågor att öva på (' + ids.length + ')</h2><div class="card pad"><ul class="list">';
     ids.forEach(function (id) {
       var q = byId[id];
-      h += "<li><div>" + esc(q.q) + '</div><div class="la">' + esc(q.a) + "</div></li>";
+      var o = !!ui.popen[id], m = !!ui.pmore[id];
+      h += '<li data-pid="' + id + '"><button class="pq" data-act="ptoggle" aria-expanded="' + o + '">' +
+        '<span>' + esc(q.q) + '</span><span class="chev" aria-hidden="true">' + (o ? "▴" : "▾") + "</span></button>";
+      if (o) {
+        h += '<div class="pans"><div class="la"><b>' + esc(q.a) + "</b></div>";
+        if (q.d) h += '<div class="d">' + esc(q.d) + "</div>";
+        if (q.more) {
+          h += '<button class="btn link" data-act="pmore" aria-expanded="' + m + '">' + (m ? "Dölj mer" : "Berätta mer") + "</button>";
+          if (m) h += '<div class="more">' + esc(q.more) + "</div>";
+        }
+        h += '<div class="row"><button class="btn grow right" data-act="pclear">Kan denna nu ✓</button></div></div>';
+      } else h += '<div class="small muted">Tryck för att visa svaret</div>';
+      h += "</li>";
     });
     el.innerHTML = h + "</ul></div>";
   }
@@ -202,6 +214,11 @@
     var card = b.closest("[data-i]");
     var i = card ? +card.getAttribute("data-i") : -1;
     var c = i >= 0 ? state.current[i] : null;
+    var li = b.closest("[data-pid]"), pid = li ? +li.getAttribute("data-pid") : null;
+    if (pid !== null && !byId[pid]) pid = li.getAttribute("data-pid");
+    if (act === "ptoggle" && pid !== null) { ui.popen[pid] = !ui.popen[pid]; if (!ui.popen[pid]) ui.pmore[pid] = false; renderPractice(); return; }
+    if (act === "pmore" && pid !== null) { ui.pmore[pid] = !ui.pmore[pid]; renderPractice(); return; }
+    if (act === "pclear" && pid !== null) { L.clearPractice(state, pid); delete ui.popen[pid]; delete ui.pmore[pid]; afterChange(); return; }
     if (act === "toggle" && c) { ui.open[c.id] = !ui.open[c.id]; renderCard(i); }
     else if (act === "more" && c) { ui.more[c.id] = !ui.more[c.id]; renderCard(i); }
     else if ((act === "fel" || act === "ratt") && c) {
