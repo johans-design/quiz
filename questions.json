@@ -5982,5 +5982,93 @@
   "d": "",
   "more": "Perseus halshögg Medusa med hjälp av en polerad sköld som han använde som spegel. Den som såg henne i ögonen förvandlades till sten. Ur hennes blod sprang enligt myten den bevingade hästen Pegasus.",
   "added": "2026-12-20"
+ },
+ {
+  "id": 755,
+  "q": "Vilken fysikalisk gräns bröt Chuck Yeager 1947 som första människa i ett flygplan?",
+  "a": "Ljudvallen",
+  "d": "",
+  "more": "Chuck Yeager flög raketplanet Bell X-1 snabbare än ljudets hastighet den 14 oktober 1947. Ljudets hastighet i luft är ungefär 1 235 km/h vid havsnivå. Fenomenet ger upphov till en ljudsmäll.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 756,
+  "q": "Vilken kontinent är Sahara en öken på?",
+  "a": "Afrika",
+  "d": "",
+  "more": "Sahara täcker stora delar av norra Afrika och är världens största varma öken. Den är ungefär lika stor som USA. Där ligger bland annat delar av Egypten, Libyen och Algeriet.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 757,
+  "q": "Vilken sorts energi utvinns ur uran i kärnkraftverk?",
+  "a": "Kärnenergi",
+  "d": "",
+  "more": "I kärnkraftverk klyvs uranatomer i en process kallad fission. Värmen som frigörs kokar vatten och driver turbiner som producerar elektricitet. Sverige har tre kärnkraftverk i drift: Forsmark, Ringhals och Oskarshamn.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 758,
+  "q": "Vilken kemisk beteckning har kvicksilver?",
+  "a": "Hg",
+  "d": "",
+  "more": "Hg kommer från latinets hydrargyrum, flytande silver. Kvicksilver är giftigt och används därför allt mindre i till exempel termometrar. Det är en av få metaller som är flytande vid rumstemperatur.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 759,
+  "q": "Mellan vilka två länder utkämpades Hundraåriga kriget?",
+  "a": "England och Frankrike",
+  "d": "",
+  "more": "Hundraåriga kriget pågick med avbrott 1337–1453 mellan engelska och franska kungahus om den franska tronen. Jeanne d'Arc blev en symbol för fransk motståndskraft. Kriget slutade med att England förlorade nästan alla sina besittningar i Frankrike.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 760,
+  "q": "Vilken är den vanligaste gasen i Mars atmosfär?",
+  "a": "Koldioxid",
+  "d": "",
+  "more": "Mars atmosfär består till över 95 procent av koldioxid, men den är mycket tunn. Trycket är mindre än en procent av jordens. Därför kan inte flytande vatten finnas länge på ytan.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 761,
+  "q": "Vilken teknik använde Gutenberg för att trycka bokstäverna i sin bibel?",
+  "a": "Rörliga metalltyper",
+  "d": "",
+  "more": "Gutenberg göt bokstäver i metall som kunde flyttas och återanvändas för nya sidor. Det gjorde det snabbare att trycka än att skriva för hand. Tekniken spred sig snabbt över Europa.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 762,
+  "q": "Vilken italiensk upptäcktsresande seglade 1492 västerut på uppdrag av Spanien?",
+  "a": "Christofer Columbus",
+  "d": "",
+  "more": "Columbus nådde Karibien i oktober 1492 i tron att han var nära Asien. Han gjorde fyra resor till Amerika. Europeisk kolonisering följde under de kommande århundradena.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 763,
+  "q": "Vilket enhetsnamn används för att mäta elektrisk effekt och är uppkallat efter en skotsk ingenjör?",
+  "a": "Watt",
+  "d": "",
+  "more": "Enheten watt är uppkallad efter James Watt, som förbättrade ångmaskinen på 1700-talet. En watt motsvarar en joule per sekund. Kilowattimmen på elräkningen mäter hur mycket energi man förbrukat.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 764,
+  "q": "Vilken gammal stad gömdes under aska efter ett vulkanutbrott från Vesuvius år 79?",
+  "a": "Pompeji",
+  "d": "",
+  "more": "Pompeji begravdes under meterdjupa lager av aska och sten. Det bevarade staden på ett unikt sätt, med byggnader, målningar och föremål. Utgrävningar har pågått sedan 1700-talet.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": 765,
+  "q": "Vilken typ av ljus har kortare våglängd än synligt violett ljus och orsakar solbränna?",
+  "a": "Ultraviolett strålning",
+  "d": "",
+  "more": "Ultraviolett strålning, UV, delas in i UVA, UVB och UVC. Ozonlagret stoppar det mesta av den farligaste delen. UVB ger solbränna och bildar D-vitamin i huden.",
+  "added": "2026-12-21"
  }
 ]
