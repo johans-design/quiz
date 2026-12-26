@@ -6438,5 +6438,101 @@
   "d": "",
   "more": "Gibraltarsundet ligger mellan södra Spanien och norra Marocko. Det är den enda naturliga sjövägen mellan Atlanten och Medelhavet. Där sundet är som smalast är det ungefär 14 kilometer brett.",
   "added": "2026-12-25"
+ },
+ {
+  "id": 812,
+  "q": "Vad kallas den 26 december, dagen efter juldagen, i Sverige?",
+  "a": "Annandag jul",
+  "d": "",
+  "more": "Annandag jul infaller den 26 december, dagen efter juldagen. I Sverige är dagen en allmän helgdag. I engelskspråkiga länder kallas den ofta Boxing Day.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 813,
+  "q": "Vilket grundämne har den kemiska beteckningen C?",
+  "a": "Kol",
+  "d": "",
+  "more": "Beteckningen C står för grundämnet kol och kommer från latinets carbo. Kol finns i allt levande och är grunden i organiska föreningar. Diamant och grafit är olika former av rent kol.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 814,
+  "q": "Vilket instrument används för att mäta vindens hastighet?",
+  "a": "Anemometer",
+  "d": "",
+  "more": "En anemometer mäter hur fort vinden blåser. En vanlig typ har skålar som snurrar i vinden, och ju fortare de roterar desto högre är vindhastigheten. Instrumentet används bland annat på väderstationer.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 815,
+  "q": "Vilken svenskfödd ingenjör utvecklade det moderna blixtlåset i början av 1900-talet?",
+  "a": "Gideon Sundbäck",
+  "d": "",
+  "more": "Gideon Sundbäck föddes i Sverige 1880 och arbetade senare i Kanada och USA. Han utvecklade det moderna blixtlåset, där tänder griper i varandra när löparen dras. Konstruktionen patenterades på 1910-talet och används fortfarande i kläder och väskor.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 816,
+  "q": "Vilket land vann fotbolls-VM för herrar 2018?",
+  "a": "Frankrike",
+  "d": "",
+  "more": "Frankrike vann fotbolls-VM för herrar 2018, som spelades i Ryssland. I finalen i Moskva besegrade Frankrike Kroatien med 4–2. Det var Frankrikes andra VM-guld efter segern 1998.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 817,
+  "q": "Hur många spelare har det försvarande laget på planen samtidigt i baseboll?",
+  "a": "Nio",
+  "d": "",
+  "more": "I baseboll har det försvarande laget nio spelare på planen samtidigt. Bland dem finns en kastare, en mottagare och spelare i inner- och ytterfältet. Sporten är särskilt stor i USA, Japan och flera länder i Latinamerika.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 818,
+  "q": "Vilken enhet används vanligen för att ange ljudnivå?",
+  "a": "Decibel",
+  "d": "",
+  "more": "Ljudnivå anges vanligen i decibel, som förkortas dB. Skalan är logaritmisk, så en ökning med tio decibel motsvarar tio gånger högre ljudintensitet. En viskning ligger runt 30 decibel, medan ett vanligt samtal ligger runt 60.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 819,
+  "q": "Vilket år gick Sverige över från vänstertrafik till högertrafik?",
+  "a": "1967",
+  "d": "",
+  "more": "Sverige gick över till högertrafik den 3 september 1967, en dag som kallas Dagen H. Före dess körde man på vänster sida, till skillnad från de flesta länder på den europeiska kontinenten. Omläggningen krävde stora förberedelser av vägar, skyltar och fordon.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 820,
+  "q": "Vilken svensk ingenjör fick Nobelpriset i fysik 1912 för uppfinningar kring fyrar, bland annat solventilen?",
+  "a": "Gustaf Dalén",
+  "d": "",
+  "more": "Gustaf Dalén var en svensk ingenjör som utvecklade automatiska fyrar för företaget AGA. Solventilen tände och släckte fyrljuset efter dagsljuset, och en klippapparat fick ljuset att blinka så att mindre gas gick åt. Han fick Nobelpriset i fysik 1912.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 821,
+  "q": "Vilket land tillhör Åland, den självstyrande ögruppen mellan Sverige och Finland?",
+  "a": "Finland",
+  "d": "",
+  "more": "Åland är en självstyrande ögrupp i Östersjön mellan Sverige och Finland. Öarna tillhör Finland men har ett eget parlament, och svenska är det enda officiella språket. Självstyrelsen bekräftades genom ett beslut i Nationernas förbund 1921.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 822,
+  "q": "Vilket land tillhör Färöarna, ögruppen i Nordatlanten mellan Island och Skottland?",
+  "a": "Danmark",
+  "d": "",
+  "more": "Färöarna är en ögrupp i Nordatlanten mellan Island, Norge och Skottland. Öarna tillhör Danmark men har långtgående självstyre. Färöiska är öarnas huvudspråk och är nära besläktat med isländska.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": 823,
+  "q": "Vilken stad var värd för sommar-OS 2024?",
+  "a": "Paris",
+  "d": "",
+  "more": "Paris var värd för de olympiska sommarspelen 2024. Det var tredje gången staden arrangerade sommar-OS, efter 1900 och 1924. Invigningen hölls på floden Seine i stället för inne på en arena.",
+  "added": "2026-12-26"
  }
 ]
