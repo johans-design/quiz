@@ -6534,5 +6534,101 @@
   "d": "",
   "more": "Paris var värd för de olympiska sommarspelen 2024. Det var tredje gången staden arrangerade sommar-OS, efter 1900 och 1924. Invigningen hölls på floden Seine i stället för inne på en arena.",
   "added": "2026-12-26"
+ },
+ {
+  "id": 824,
+  "q": "I vilken stad delas Nobels fredspris ut?",
+  "a": "Oslo",
+  "d": "",
+  "more": "Nobels fredspris delas ut i Oslo, medan de övriga Nobelprisen delas ut i Stockholm. Så bestämde Alfred Nobel i sitt testamente, och priset överlämnas av den norska Nobelkommittén. Ceremonin hålls den 10 december, på årsdagen av Nobels död.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 825,
+  "q": "Vilket land har vunnit flest fotbolls-VM för herrar?",
+  "a": "Brasilien",
+  "d": "",
+  "more": "Brasilien har vunnit fotbolls-VM för herrar fem gånger: 1958, 1962, 1970, 1994 och 2002. Inget annat land har fler VM-titlar. Brasilien är också det enda land som har deltagit i samtliga herr-VM.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 826,
+  "q": "Hur många grader är summan av vinklarna i en triangel?",
+  "a": "180 grader",
+  "d": "",
+  "more": "I en vanlig plan triangel är summan av de tre vinklarna alltid 180 grader. Det gäller oavsett om triangeln är liksidig, likbent eller oliksidig. Regeln är en grundläggande sats inom euklidisk geometri.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 827,
+  "q": "Vilken fågel utsågs till Sveriges nationalfågel?",
+  "a": "Koltrasten",
+  "d": "",
+  "more": "Koltrasten utsågs till Sveriges nationalfågel 1962 efter en omröstning bland lyssnare i Sveriges Radio. Den är vanlig i trädgårdar och parker i stora delar av landet. Hanen är svart med gul näbb, medan honan är brun.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 828,
+  "q": "Vad kallas vetenskapen som studerar vädret och atmosfären?",
+  "a": "Meteorologi",
+  "d": "",
+  "more": "Meteorologi är vetenskapen om atmosfären och de processer som skapar vädret. Meteorologer använder observationer, satelliter och datormodeller för att göra väderprognoser. Ordet kommer från grekiskans meteoros, som betyder högt upp i luften.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 829,
+  "q": "Vilken valuta används i Schweiz?",
+  "a": "Schweizisk franc",
+  "d": "",
+  "more": "Schweiz använder schweizisk franc som valuta, trots att landet ligger mitt i Europa. Schweiz är inte medlem i EU och har inte infört euron. Samma valuta används också i Liechtenstein.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 830,
+  "q": "Vilket år antog FN den allmänna förklaringen om de mänskliga rättigheterna?",
+  "a": "1948",
+  "d": "",
+  "more": "FN:s generalförsamling antog den allmänna förklaringen om de mänskliga rättigheterna den 10 december 1948. Förklaringen slår fast grundläggande rättigheter som gäller alla människor. Den 10 december uppmärksammas därför varje år som internationella dagen för mänskliga rättigheter.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 831,
+  "q": "Från vilka bönor framställs choklad?",
+  "a": "Kakaobönor",
+  "d": "",
+  "more": "Choklad framställs av kakaobönor, som är fröna från kakaoträdet. Bönorna jäses, torkas och rostas innan de mals till kakaomassa. Kakaoträdet odlas främst i tropiska områden i Västafrika, Latinamerika och Asien.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 832,
+  "q": "Hur många perioder spelas i en ishockeymatch under ordinarie tid?",
+  "a": "Tre",
+  "d": "",
+  "more": "En ishockeymatch består av tre perioder under ordinarie tid. Varje period är 20 minuter effektiv speltid. Om matchen är oavgjord efter tre perioder kan den avgöras med förlängning och straffar.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 833,
+  "q": "Vilken ö är världens folkrikaste?",
+  "a": "Java",
+  "d": "",
+  "more": "Java i Indonesien är världens folkrikaste ö, med långt över 100 miljoner invånare. På ön ligger Indonesiens huvudstad Jakarta. Java är också ett av världens mest tätbefolkade större landområden.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 834,
+  "q": "Vad mäts i enheten hertz?",
+  "a": "Frekvens",
+  "d": "",
+  "more": "Hertz, som förkortas Hz, är SI-enheten för frekvens. En hertz betyder en svängning eller händelse per sekund. Enheten är uppkallad efter den tyske fysikern Heinrich Hertz.",
+  "added": "2026-12-27"
+ },
+ {
+  "id": 835,
+  "q": "Vem skrev texten till den svenska nationalsången \"Du gamla, du fria\"?",
+  "a": "Richard Dybeck",
+  "d": "",
+  "more": "Richard Dybeck skrev texten till \"Du gamla, du fria\" 1844. Melodin är en gammal folkmelodi från Västmanland. Sången räknas som Sveriges nationalsång, även om den aldrig har antagits formellt av riksdagen.",
+  "added": "2026-12-27"
  }
 ]
