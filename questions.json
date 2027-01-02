@@ -7110,5 +7110,101 @@
   "d": "",
   "more": "Knäskålen är ett litet, platt ben som sitter framtill på knät. Den ligger i senan från den stora lårmuskeln och skyddar knäleden. Knäskålen hjälper också muskeln att sträcka benet med bättre hävstång.",
   "added": "2027-01-01"
+ },
+ {
+  "id": 896,
+  "q": "Vilken är världens minsta ocean till ytan?",
+  "a": "Norra ishavet",
+  "d": "",
+  "more": "Norra ishavet, som också kallas Arktiska oceanen, är den minsta av världens fem oceaner. Det ligger runt Nordpolen och är till stora delar täckt av havsis. Det är också den grundaste av oceanerna.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 897,
+  "q": "Vilken fågel är en välkänd symbol för fred?",
+  "a": "Duvan",
+  "d": "",
+  "more": "Duvan har länge använts som symbol för fred. I berättelsen om Noas ark återvänder en duva med ett olivblad, vilket tolkas som att syndafloden är över. Den vita duvan blev en särskilt spridd fredssymbol under 1900-talet.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 898,
+  "q": "Vad heter Sloveniens huvudstad?",
+  "a": "Ljubljana",
+  "d": "",
+  "more": "Ljubljana är Sloveniens huvudstad och landets största stad. Den ligger vid floden Ljubljanica i centrala Slovenien. Ovanför stadskärnan ligger Ljubljanas slott på en kulle.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 899,
+  "q": "Vilken valuta används i Indien?",
+  "a": "Rupie",
+  "d": "",
+  "more": "Indiens valuta heter rupie och kallas ofta indisk rupie. Den ges ut av Indiens centralbank, Reserve Bank of India. En rupie delas in i 100 paise.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 900,
+  "q": "I vilket land ligger kuststaden Dubrovnik, som är känd för sin gamla stadsmur?",
+  "a": "Kroatien",
+  "d": "",
+  "more": "Dubrovnik ligger vid Adriatiska havet i södra Kroatien. Staden var under flera århundraden centrum i en självständig republik och är känd för sina välbevarade stadsmurar. Den gamla staden finns med på Unescos världsarvslista.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 901,
+  "q": "Vilket instrument registrerar markens rörelser vid jordbävningar?",
+  "a": "Seismografen",
+  "d": "",
+  "more": "En seismograf registrerar hur marken rör sig när seismiska vågor passerar, till exempel vid en jordbävning. Uppteckningen kallas seismogram. Sådana mätningar används bland annat för att ange en jordbävnings magnitud.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 902,
+  "q": "Vem var den högste guden i grekisk mytologi och härskade över Olympen?",
+  "a": "Zeus",
+  "d": "",
+  "more": "Zeus var den högste guden i grekisk mytologi och härskare över gudarna på berget Olympen. Han förknippades med himlen, åskan och blixten. I romersk mytologi motsvaras han av Jupiter.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 903,
+  "q": "I vilken vävnad inne i benen bildas de flesta av kroppens blodkroppar?",
+  "a": "Benmärgen",
+  "d": "",
+  "more": "Benmärgen är den mjuka vävnaden inne i vissa ben. I den röda benmärgen bildas röda blodkroppar, vita blodkroppar och blodplättar. Hos vuxna finns röd benmärg bland annat i bäckenet, bröstbenet och kotorna.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 904,
+  "q": "Vilken valuta används i USA?",
+  "a": "Dollar",
+  "d": "",
+  "more": "USA:s valuta är dollarn, ofta kallad amerikansk dollar. En dollar delas in i 100 cent. Dollarn är också en viktig reservvaluta i världshandeln.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 905,
+  "q": "Vad står förkortningen FN för?",
+  "a": "Förenta nationerna",
+  "d": "",
+  "more": "FN står för Förenta nationerna, på engelska United Nations. Organisationen bildades 1945 efter andra världskriget för att främja fred, säkerhet och samarbete mellan länder. Högkvarteret ligger i New York.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 906,
+  "q": "Vilket språk är officiellt språk i Egypten?",
+  "a": "Arabiska",
+  "d": "",
+  "more": "Arabiska är Egyptens officiella språk och det språk som de flesta i landet talar. Egyptisk arabiska är den vardagliga varianten, medan modern standardarabiska används i skrift och i formella sammanhang. Arabiska skrivs från höger till vänster.",
+  "added": "2027-01-02"
+ },
+ {
+  "id": 907,
+  "q": "Vilken planet ligger mellan Saturnus och Neptunus?",
+  "a": "Uranus",
+  "d": "",
+  "more": "Uranus är den sjunde planeten från solen och ligger mellan Saturnus och Neptunus. Den räknas som en isjätte och har en blek blågrön färg, bland annat på grund av metan i atmosfären. Uranus roterar nästan liggande på sidan jämfört med de flesta andra planeterna.",
+  "added": "2027-01-02"
  }
 ]
